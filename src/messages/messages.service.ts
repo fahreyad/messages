@@ -1,9 +1,10 @@
+import { Injectable } from "@nestjs/common";
 import { MessageRepository } from "./messages.repository";
-
+@Injectable()
 export class MessageService {
     
 
-    constructor(private readonly messageRepository: MessageRepository) {
+    constructor(private messageRepository: MessageRepository) {
     }
 
     async findOne(id: string) {
@@ -15,6 +16,8 @@ export class MessageService {
     }
 
     async create(content: string) {
+
+
         return this.messageRepository.create(content);
     }
 }

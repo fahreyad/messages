@@ -1,10 +1,9 @@
 import { readFile, writeFile } from "fs/promises";
-
+import { Injectable } from "@nestjs/common";
+@Injectable()
 export class MessageRepository {
     async findOne(id: string){
-        const content = await readFile('messages.json', 'utf-8');
-
-
+        const content = await readFile('messages.json', 'utf-8'); 
         const messages = JSON.parse(content);
         return messages[id];
     }
@@ -23,3 +22,5 @@ export class MessageRepository {
         await writeFile('messages.json', JSON.stringify(messages));
     }
 }
+
+
